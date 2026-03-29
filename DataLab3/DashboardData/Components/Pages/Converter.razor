@@ -1,0 +1,27 @@
+@page "/converter"
+@rendermode InteractiveServer
+
+<PageTitle>Temperature Converter</PageTitle>
+
+<h1>Temperature Converter</h1>
+
+<div class="mb-3">
+    <label>Fahrenheit:</label>
+    <input type="number" class="form-control" @bind="TemperatureF" />
+</div>
+
+<p>Celsius: <strong>@(((TemperatureF - 32) * 5 / 9).ToString("F2"))°C</strong></p>
+
+<hr />
+
+<div class="mb-3">
+    <label>Celsius:</label>
+    <input type="number" class="form-control" @bind="TemperatureC" />
+</div>
+
+<p>Fahrenheit: <strong>@((TemperatureC * 9 / 5 + 32).ToString("F2"))°F</strong></p>
+
+@code {
+    private double TemperatureF = 100;
+    private double TemperatureC = 0;
+}

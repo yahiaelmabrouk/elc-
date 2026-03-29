@@ -1,0 +1,25 @@
+@page "/logs"
+
+<PageTitle>System Logs</PageTitle>
+
+<h1>System Logs</h1>
+
+<p>@(SystemLogs.Count(l => l.Contains("Error"))) errors out of @SystemLogs.Count logs</p>
+
+<ul>
+    @foreach (var log in SystemLogs)
+    {
+        <li class="@(log.Contains("Error") ? "text-danger" : "text-success")">@log</li>
+    }
+</ul>
+
+@code {
+    private List<string> SystemLogs = new()
+    {
+        "10:00 - System startup",
+        "10:05 - Error: Database connection failed",
+        "10:06 - Reconnection successful",
+        "10:15 - Error: External API timeout",
+        "10:20 - Automatic backup completed"
+    };
+}

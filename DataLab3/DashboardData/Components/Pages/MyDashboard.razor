@@ -1,0 +1,78 @@
+@page "/dashboard"
+@rendermode InteractiveServer
+@using DashboardData.Models
+
+<PageTitle>My Data Dashboard</PageTitle>
+
+<h1>Dashboard</h1>
+
+<div class="alert alert-info">
+    Welcome to the control interface.
+    Today is: <strong>@DateTime.Now.ToString("dd MMMM yyyy")</strong>
+</div>
+
+<p>
+    System Status:
+    <!-- C# Condition directly in HTML -->
+    @if (IsSystemOK)
+    {
+        <span class="badge bg-success">Operational</span>
+    }
+    else
+    {
+        <span class="badge bg-danger">Critical Error</span>
+    }
+</p>
+
+<!-- @onclick replaces JavaScript onclick -->
+<button class="btn btn-primary" @onclick="RefreshSystem">
+    <span class="bi bi-arrow-repeat"></span> Refresh Status
+</button>
+
+<div class="mt-3 card card-body">
+    Logs: @LastLog
+</div>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Value</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var sensor in Sensors)
+        {
+            <tr>
+                <td>@sensor.Name</td>
+                <td>@sensor.Value</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@code {
+    private bool IsSystemOK = true;
+    private int RequestCount = 0;
+    private string LastLog = "Nothing to report";
+
+    // Standard C# method called by the button
+    private void RefreshSystem()
+    {
+        RequestCount++;
+        var rnd = new Random();
+        IsSystemOK = rnd.Next(0, 10) > 2; // 80% chance of being OK
+
+        if (IsSystemOK)
+            LastLog = $"Check {RequestCount} : All good.";
+        else
+            LastLog = $"Check {RequestCount} : ANOMALY DETECTED!";
+    }
+
+    private List<SensorData> Sensors = new List<SensorData>
+    {
+        new SensorData { Name = "Temp_Salon", Value = 22.5 },
+        new SensorData { Name = "Hum_Cuisine", Value = 45.0 },
+        new SensorData { Name = "CO2_Bureau", Value = 800 }
+    };
+}
